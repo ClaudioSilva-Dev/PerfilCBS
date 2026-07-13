@@ -1,0 +1,760 @@
+/* Variáveis do Sistema de Cores e Degradê */
+:root {
+    --bg-color-light: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --bg-color-dark: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+    --nav-bg-light: rgba(255, 255, 255, 0.95);
+    --nav-bg-dark: rgba(31, 28, 44, 0.95);
+    --text-light: #2d3748;
+    --text-dark: #f4f4f9;
+    --primary-color: #0066cc;
+    --accent-color: #ffaa00;
+    --card-bg-light: #ffffff;
+    --card-bg-dark: #2a283b;
+
+    /* Configurações de Transição de Cores */
+    --transition-speed: 0.6s;
+    --transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Configurações Gerais e Fontes Modernas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    transition: background-image var(--transition-speed) var(--transition-curve),
+        background-color var(--transition-speed) var(--transition-curve),
+        color var(--transition-speed) var(--transition-curve);
+}
+
+body.light-mode {
+    background: var(--bg-color-light);
+    background-attachment: fixed;
+    color: var(--text-light);
+}
+
+body.dark-mode {
+    background: var(--bg-color-dark);
+    background-attachment: fixed;
+    color: var(--text-dark);
+}
+
+/* Títulos Marcantes com a Fonte Syne */
+h1,
+h2,
+h3,
+.logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+}
+
+/* Menu Fixo Esmaecido */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: background-color var(--transition-speed) var(--transition-curve),
+        padding 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+body.light-mode header.scrolled {
+    background: var(--nav-bg-light);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    padding: 15px 50px;
+}
+
+body.dark-mode header.scrolled {
+    background: var(--nav-bg-dark);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    padding: 15px 50px;
+}
+
+header .logo {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Container de Ações no Menu */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1010;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-size: 1.2rem;
+    /*font-size: 0.95rem;*/
+    font-weight: 500;
+    color: inherit;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Botão de Alternar Tema (Estilo Círculo Premium) */
+.theme-toggle {
+    background: var(--primary-color);
+    color: white !important;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, background-color var(--transition-speed) var(--transition-curve);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+body.dark-mode .theme-toggle {
+    background: #ffffff;
+    color: #1f1c2c !important;
+}
+
+/* Oculto por padrão no Computador */
+.menu-hamburguer {
+    display: none;
+    font-size: 2.2rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Força a cor do hambúrguer a se ajustar ao tema atual */
+body.light-mode .menu-hamburguer {
+    color: #2d3748 !important;
+}
+
+body.dark-mode .menu-hamburguer {
+    color: #ffffff !important;
+}
+
+/* Seção Inicial (Apresentação) */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    margin-top: 50px;
+}
+
+.hero-content img {
+    width: 200px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+    border: 4px solid var(--primary-color);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+.btn-cta {
+    background: var(--primary-color);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-block;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 102, 204, 0.3);
+}
+
+/* Estrutura das Seções */
+section {
+    padding: 120px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    position: relative;
+    letter-spacing: -0.5px;
+}
+
+h2.section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* Cards de Artigos */
+.artigos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg-light);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s,
+        background-color var(--transition-speed) var(--transition-curve),
+        box-shadow var(--transition-speed) var(--transition-curve);
+}
+
+body.dark-mode .card {
+    background: var(--card-bg-dark);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Galeria Premium com Zoom */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.galeria-item {
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    background: #000;
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.galeria-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.galeria-item:hover img {
+    transform: scale(1.06);
+}
+
+body.dark-mode .galeria-item:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Vídeos Integrados (Iframes) */
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+}
+
+.video-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 315px;
+    border: none;
+    display: block;
+}
+
+/* ==========================================================================
+   Estilos Avançados do Carrossel de Depoimentos
+========================================================================== */
+
+#depoimentos {
+    padding: 60px 20px;
+    /*background: var(--bg-sections, #f9f9f9);*/
+    /* adapta-se se tiver dark mode */
+    overflow: hidden;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    /* Um pouco maior para leitura confortável */
+    margin: 40px auto 0 auto;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Base dos cards de depoimento dentro do carrossel */
+.depoimento-card {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 40px 50px;
+    background: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+    opacity: 0.3;
+    transform: scale(0.9) translateY(10px);
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Efeito de entrada suave do slide ativo */
+.depoimento-card.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Ícone moderno de aspas */
+.quote-icon {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 3.5rem;
+    color: rgba(108, 92, 231, 0.1);
+    /* Cor sutil usando opacidade */
+}
+
+.depoimento-card img {
+    width: 150px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #6c5ce7;
+    /* Cor destaque */
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.2);
+}
+
+.depoimento-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555555;
+    margin: 0 auto 25px auto;
+    max-width: 650px;
+    font-style: italic;
+}
+
+.depoimento-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    color: #2d3436;
+    margin: 0 0 5px 0;
+}
+
+.depoimento-card span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #6c5ce7;
+    font-weight: 500;
+}
+
+/* Botões de Navegação Laterais */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.carousel-btn i {
+    font-size: 1.8rem;
+    color: #2d3436;
+    transition: color 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background: #6c5ce7;
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+}
+
+.carousel-btn:hover i {
+    color: #ffffff;
+}
+
+.btn-prev {
+    left: -25px;
+}
+
+.btn-next {
+    right: -25px;
+}
+
+/* Indicadores de bolinha (Dots) Fluidos */
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #dfe6e9;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.indicator.active {
+    background: #6c5ce7;
+    width: 30px;
+    /* Efeito esticado moderno */
+    border-radius: 6px;
+}
+
+/* Suporte a telas menores (Responsividade) */
+@media (max-width: 768px) {
+    .depoimento-card {
+        padding: 30px 20px;
+    }
+
+    .depoimento-card p {
+        font-size: 1rem;
+    }
+
+    .btn-prev {
+        left: -10px;
+    }
+
+    .btn-next {
+        right: -10px;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Botão Flutuante do WhatsApp */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.3rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: transform 0.3s;
+    text-decoration: none;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Rodapé */
+footer {
+    background: rgba(0, 0, 0, 0.02);
+    padding: 50px 20px;
+    text-align: center;
+    transition: background-color var(--transition-speed) var(--transition-curve);
+}
+
+body.dark-mode footer {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: inherit;
+    font-size: 1.7rem;
+    margin: 0 15px;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+    color: var(--primary-color);
+}
+
+footer p {
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+/* CLASSES PARA ANIMAÇÃO DE FADE-IN */
+.hidden-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.show-element {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.artigos-grid .card:nth-child(1),
+.galeria-grid .galeria-item:nth-child(1),
+.depoimentos-grid .depoimento-card:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.artigos-grid .card:nth-child(2),
+.galeria-grid .galeria-item:nth-child(2),
+.depoimentos-grid .depoimento-card:nth-child(2) {
+    transition-delay: 0.25s;
+}
+
+.artigos-grid .card:nth-child(3),
+.galeria-grid .galeria-item:nth-child(3) {
+    transition-delay: 0.4s;
+}
+
+/* ==========================================================================
+   MÍDIA QUERY: MOBILE (ALINHAMENTO E HAMBÚRGUER NATIVO CORRIGIDO)
+========================================================================== */
+@media(max-width: 768px) {
+    header {
+        padding: 15px 20px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    body.light-mode header.scrolled,
+    body.dark-mode header.scrolled {
+        padding: 15px 20px !important;
+    }
+
+    /* Força os botões a ficarem rigorosamente lado a lado */
+    .header-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 15px !important;
+        z-index: 1020;
+    }
+
+    /* Exibe e estiliza o botão hambúrguer nativo */
+    .menu-hamburguer {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        cursor: pointer;
+        z-index: 1020;
+    }
+
+    /* Desenha os 3 traços do menu hambúrguer */
+    .menu-hamburguer span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        border-radius: 3px;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Cores adaptativas para os traços do hambúrguer */
+    body.light-mode .menu-hamburguer span {
+        background-color: #2d3748;
+    }
+
+    body.dark-mode .menu-hamburguer span {
+        background-color: #ffffff;
+    }
+
+    /* Menu lateral mobile (Gaveta que surge da direita) */
+    nav {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: var(--nav-bg-light);
+        transition: right 0.4s ease, background-color var(--transition-speed) var(--transition-curve);
+        box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 40px;
+    }
+
+    body.dark-mode nav {
+        background: var(--nav-bg-dark);
+        box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    nav.active {
+        right: 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li {
+        margin: 20px 0;
+        margin-left: 0;
+    }
+
+    .hero-content h1 {
+        font-size: 2.6rem;
+    }
+
+    section {
+        padding: 70px 20px;
+    }
+
+    .videos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 1. Ativa a rolagem suave em toda a página */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Configuração base para o efeito de transição das seções ao rolar */
+.hero-content,
+.artigos-grid .card,
+.galeria-item,
+.video-container,
+.carousel-container,
+.section-title {
+  opacity: 0;
+  transform: translateY(40px); /* Começa um pouco abaixo */
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: opacity, transform;
+}
+
+/* 3. Classe que o JavaScript vai adicionar quando o elemento aparecer na tela */
+.reveal-active {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Opcional: Adiciona um pequeno atraso (delay) nos cards de serviços para eles surgirem em cascata */
+.artigos-grid .card:nth-child(1) { transition-delay: 0.1s; }
+.artigos-grid .card:nth-child(2) { transition-delay: 0.2s; }
+.artigos-grid .card:nth-child(3) { transition-delay: 0.3s; }
+.artigos-grid .card:nth-child(4) { transition-delay: 0.1s; }
+.artigos-grid .card:nth-child(5) { transition-delay: 0.2s; }
+.artigos-grid .card:nth-child(6) { transition-delay: 0.3s; }
